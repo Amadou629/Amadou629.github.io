@@ -1,0 +1,122 @@
+h1{
+    text-transform: uppercase;
+    margin: 0;
+    text-align: center;
+}
+main{
+    min-height: 500px;
+    width: 90%;
+    border: 2px solid tomato;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+.flexbox,.grid,.absolute{
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 20px;
+    border: 2px solid skyblue;
+    min-height: 150px;
+}
+.flexbox ul{
+    display: flex;
+    padding: 0px;
+    justify-content: space-around;
+    
+
+}
+.flexbox li{
+    list-style: none;
+    width: 160px;
+    height: 160px;
+    margin: 10px;
+    background: turquoise;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.grid-container{
+    display: grid;
+    grid-template-columns: 30% 70%;
+}
+.grid img{
+    width: 80%;
+    display: block;
+    margin: 20px auto;
+}
+form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-areas: 
+    "i1 i2"
+    "ta ta"
+    "vi bt";
+}
+input,textarea{
+    border: 1px solid darkblue;
+    margin: 5px;
+    padding: 10px;
+    font-size: 1,1rem;
+    border-radius: 5px;
+}
+textarea{
+    grid-area: ta;
+    height: 40px;
+    resize: none;
+}
+#btn-submit{
+    grid-area: bt;
+    cursor: pointer;
+    background: cyan;
+}
+#btn-submit:hover{
+    background: darkblue;
+    color: white;
+}
+.absolute{
+     position: relative;
+}
+#circle1{
+    height: 80px;
+    width: 80px;
+    background: skyblue;
+    position: absolute;
+    border-radius: 150px;
+    top: 0;
+    right: 0;
+}
+#circle2{
+    height: 40px;
+    width: 40px;
+    background: teal;
+    position: absolute;
+    border-radius: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+@media screen and (max-width:900px){
+    .grid-container{
+        display: block;
+    }
+    .grid-container img{
+        width: 40%;
+    }
+}
+@media screen and (max-width:610px){
+    .flexbox ul{
+        flex-direction: column;
+        align-items: center;
+    }
+    form{
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(1fr 1fr 1fr 1fr);
+        grid-template-areas: 
+        "i1"
+        "i2"
+        "ta"
+        "bt"; 
+    }
+    input,textarea{
+        font-size: 0,8rem;
+    }
+}
